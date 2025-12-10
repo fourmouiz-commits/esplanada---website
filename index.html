@@ -1,0 +1,141 @@
+import { Phone, MapPin, Coffee, Utensils, Beer, Clock } from 'lucide-react';
+
+function App() {
+  const phoneNumber = "936318898";
+  const address = "Pla de Montbau, 3, Horta-Guinardó, 08035 Barcelona";
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100">
+      <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
+        <header className="text-center mb-12 sm:mb-16">
+          <div className="inline-block mb-6">
+            <Utensils className="w-16 h-16 sm:w-20 sm:h-20 text-amber-700 mx-auto" />
+          </div>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-amber-900 mb-4 tracking-tight">
+            ESPLANADA
+          </h1>
+          <p className="text-xl sm:text-2xl text-amber-800 font-medium mb-2">Bar Restaurante</p>
+          <p className="text-lg sm:text-xl text-amber-700">Barcelona</p>
+        </header>
+
+        <div className="bg-white rounded-2xl shadow-2xl overflow-hidden mb-8">
+          <div className="bg-gradient-to-r from-amber-600 to-orange-600 px-6 sm:px-8 py-6">
+            <p className="text-white text-lg sm:text-xl leading-relaxed text-center">
+              Welcome to Esplanada, a traditional local bar where you can enjoy simple, tasty food in a relaxed atmosphere.
+              We serve sandwiches, tapas, and home-style dishes — perfect for breakfast, lunch, or a casual meal.
+            </p>
+          </div>
+
+          <div className="p-6 sm:p-12">
+            <div className="flex items-center gap-3 mb-8">
+              <Utensils className="w-8 h-8 text-amber-600" />
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-800">What we offer</h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-12">
+              <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl border-2 border-amber-200 hover:border-amber-400 transition-all hover:shadow-lg">
+                <Coffee className="w-10 h-10 text-amber-600 mb-3" />
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Fresh sandwiches and bocadillos</h3>
+                <p className="text-gray-600">Delicious, made-to-order sandwiches with quality ingredients</p>
+              </div>
+
+              <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl border-2 border-amber-200 hover:border-amber-400 transition-all hover:shadow-lg">
+                <Utensils className="w-10 h-10 text-amber-600 mb-3" />
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Classic tapas</h3>
+                <p className="text-gray-600">Traditional Spanish tapas, perfect for sharing</p>
+              </div>
+
+              <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl border-2 border-amber-200 hover:border-amber-400 transition-all hover:shadow-lg">
+                <Clock className="w-10 h-10 text-amber-600 mb-3" />
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Combination plates</h3>
+                <p className="text-gray-600">Home-style dishes that satisfy and comfort</p>
+              </div>
+
+              <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl border-2 border-amber-200 hover:border-amber-400 transition-all hover:shadow-lg">
+                <Beer className="w-10 h-10 text-amber-600 mb-3" />
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Coffee, beer, and drinks</h3>
+                <p className="text-gray-600">Full bar with refreshing beverages for any time of day</p>
+              </div>
+            </div>
+
+            <div className="border-t-2 border-amber-200 pt-8">
+              <div className="flex items-center gap-3 mb-6">
+                <MapPin className="w-8 h-8 text-amber-600" />
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-800">Visit us</h2>
+              </div>
+
+              <p className="text-lg text-gray-700 mb-8 leading-relaxed">
+                Located in Barcelona, Esplanada is a neighborhood bar loved by locals and visitors looking for honest food at a good price.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <a
+                  href={`tel:${phoneNumber}`}
+                  className="flex items-center gap-4 bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 rounded-xl hover:from-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                >
+                  <Phone className="w-8 h-8 flex-shrink-0" />
+                  <div className="text-left">
+                    <div className="text-sm font-medium opacity-90 mb-1">Call us</div>
+                    <div className="text-xl font-bold">{phoneNumber}</div>
+                  </div>
+                </a>
+
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 rounded-xl hover:from-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                >
+                  <MapPin className="w-8 h-8 flex-shrink-0" />
+                  <div className="text-left">
+                    <div className="text-sm font-medium opacity-90 mb-1">Find us</div>
+                    <div className="text-lg font-bold leading-tight">
+                      Pla de Montbau, 3<br />
+                      Horta-Guinardó, 08035 Barcelona
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer className="text-center text-amber-800">
+          <p className="text-lg">We look forward to serving you!</p>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import './index.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esplanada Bar Restaurante - Barcelona</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
